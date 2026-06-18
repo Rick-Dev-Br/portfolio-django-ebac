@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.name }} | Portfolio</title>
+    <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}">
+</head>
+<body>
+    <header class="hero">
+        <nav class="nav">
+            <strong>{{ profile.name }}</strong>
+            <div>
+                <a href="#skills">Habilidades</a>
+                <a href="#projects">Projetos</a>
+                <a href="#contact">Contato</a>
+            </div>
+        </nav>
+
+        <section class="hero-content">
+            <p class="eyebrow">Portfolio Django</p>
+            <h1>{{ profile.role }}</h1>
+            <p>{{ profile.summary }}</p>
+            <a class="button" href="#projects">Ver projetos</a>
+        </section>
+    </header>
+
+    <main>
+        <section id="skills" class="section">
+            <h2>Habilidades</h2>
+            <div class="skills-grid">
+                {% for skill in skills %}
+                    <span>{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2>Projetos</h2>
+            <div class="project-grid">
+                {% for project in projects %}
+                    <article class="project-card">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.description }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <h2>Contato</h2>
+            <p>Email: <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+            <p>GitHub: <a href="{{ contact.github }}" target="_blank" rel="noreferrer">{{ contact.github }}</a></p>
+            <p>LinkedIn: <a href="{{ contact.linkedin }}" target="_blank" rel="noreferrer">{{ contact.linkedin }}</a></p>
+        </section>
+    </main>
+</body>
+</html>
